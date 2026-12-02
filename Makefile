@@ -96,7 +96,6 @@ updatejs:
 	# rm  js/ua-parser.min.js | true
 	# wget -O js/ua-parser.min.js https://raw.githubusercontent.com/faisalman/ua-parser-js/master/dist/ua-parser.min.js
 
-
 clean:
 	rm -rf transpile/node_modules | true
 	rm -rf ./utils/node_modules | true
