@@ -45,6 +45,7 @@ export const disconnectClicked = function () {
  */
 export const logoffOpen = function () {
   const logOffTitle = languages.getTranslate('log-off-title');
+  const logOffWarningQuestion = languages.getTranslate('log-off-warning-question');
   const logOffCancelBtn = languages.getTranslate('log-off-cancel-btn');
   const logOffBtn = languages.getTranslate('log-off-logOff-btn');
   const disconnectBtn = languages.getTranslate('log-off-disconnect-btn');
@@ -80,7 +81,7 @@ export const logoffOpen = function () {
     };
   }
 
-  bootbox.dialog({
+  const dialog = bootbox.dialog({
     title: logOffTitle || 'Logoff',
     message: templateLogOff.innerHTML,
     className: 'window-dialog-small',
@@ -91,6 +92,7 @@ export const logoffOpen = function () {
   });
 
   languages.applyLanguage();
+  dialog.find('#log-off-warning-question').text(logOffWarningQuestion || 'Are you sure you want to logoff ?');
 };
 
 export const init = function () {
