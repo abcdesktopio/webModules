@@ -19,6 +19,17 @@ const getJSONFile = (file = '') => fetch(file)
   .then(checkError)
   .then((res) => res.json());
 
+// Replace the element text but keep child elements such as images
+const setElementText = (elt, text) => {
+  const textNodes = [...elt.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE && node.data.trim() !== '');
+  if (textNodes.length === 0) {
+    elt.append(text);
+    return;
+  }
+  textNodes[0].data = text;
+  textNodes.slice(1).forEach((node) => node.remove());
+};
+
 export const applyLanguage = () => {
   for (const key in keysValues) {
     if (key in keysValues) {
@@ -38,6 +49,9 @@ export const applyLanguage = () => {
           if (elt.placeholder !== translation) {
             elt.placeholder = translation;
           }
+        }
+        else if (elt.children.length > 0) {
+          setElementText(elt, translation);
         }
         else {
           if (elt.innerText !== translation) {
