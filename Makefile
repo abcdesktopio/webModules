@@ -62,8 +62,7 @@ checkTranspile:
 	fi
 
 install:
-	npm install --package-lock-only 
-	npm audit fix || force
+	npm install
 	cd transpile && npm install
 	cp "node_modules/@cycjimmy/jsmpeg-player/dist/jsmpeg-player.esm.js" ./js
 	cd js/noVNC && npm install
