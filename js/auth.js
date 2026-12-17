@@ -26,7 +26,8 @@ export class AuthManager {
   initProviders(config) {
     for (const i in config) {
       const provider = this.createProvider(config[i]);
-      if (provider) this.setProvider(provider);
+      if (provider)
+        this.providers[provider.name] = provider;
     }
   }
 
@@ -36,17 +37,6 @@ export class AuthManager {
 
   getProvider(name) {
     return this.providers[name];
-  }
-
-  setProvider(provider) {
-    this.providers[provider.name] = provider;
-  }
-
-  getDefaultProvider() {
-    let provider;
-    const providerkeys = Object.keys(this.providers);
-    if (providerkeys.length === 1) { provider = this.providers[providerkeys[0]]; }
-    return provider;
   }
 
   manageLogin(providerName) {
@@ -259,60 +249,56 @@ export class ExplicitAuthManager extends AuthManager {
 
 export class LoginButtonAuthManager extends AuthManager {
   createProvider(config) {
-    let existing = document.getElementById(`login-${config.name}`);
-    if (!existing) {
-      const li = document.createElement('li');
-      li.id = `login-${config.name}`;
-      li.style.backgroundColor = config.backgroundcolor;
-      li.style.backgroundSize = '30px';
-      li.style.display = 'flex';
-      li.style.alignItems = 'center';
-      li.style.paddingLeft = '10px';
-
-      const a = document.createElement('a');
-      a.id = `connect-with-${config.name}`;
-      a.href = '#';
-      a.style.color = config.textcolor;
+    let liprovider = document.getElementById(`login-${config.name}`);
+    if (liprovider) {
+      console.log(`Provider ${config.name} already exists`);
+    }
+    if (!liprovider) {
+      liprovider = document.createElement('li');
+      liprovider.id = `login-${config.name}`;
+      liprovider.style.backgroundColor = config.backgroundcolor;
+      liprovider.style.backgroundSize = '30px';
+      liprovider.style.display = 'flex';
+      liprovider.style.alignItems = 'center';
+      liprovider.style.paddingLeft = '10px';
 
       const img = document.createElement('img');
+      img.id = `img-connect-with-${config.name}`;
       img.src = `data:image/svg+xml;base64,${config.icondata}`;
       img.alt = `${config.name} logo`;
       img.style.width = '40px';
       img.style.height = '40px';
       img.style.marginRight = '12px';
-	  img.style.cursor = 'pointer';
+      img.style.cursor = 'pointer';
 
-      a.appendChild(img);
-      a.appendChild(document.createTextNode(`Sign-in with ${config.displayname || config.name} account`));
-      li.appendChild(a);
-
-      const gpList = document.getElementById('connectGPList');
-      const openidList =document.getElementById('connectOpenidList');
-
-      if(gpList) {
-        gpList.appendChild(li);
-      } 
-
-      if (openidList) {
-        setTimeout(() => {
-          const clone = li.cloneNode(true);
-          openidList.appendChild(clone);
-        }, 0);
-      } 
-    }
-
-    let $provider = $(`#login-${config.name}`, this.$ui);
-    const self = this;
-
-    $('a', $provider)
-      .data('auth-manager', this.name)
-      .data('auth-provider', config.name)
-      .click(function () {
-        self.manageLogin($(this).data('auth-provider'));
+      const a = document.createElement('a');
+      a.id = `connect-with-${config.name}`;
+      a.href = '#';
+      a.style.color = config.textcolor;
+      a.style.display = 'flex';
+      a.style.alignItems = 'center';
+      a.style.width = '100%';
+      a.style.height = '100%';
+      a.style.paddingLeft = '10px';
+      a.style.textDecoration = 'none';
+      a.dataset.authManager = this.name;
+      a.dataset.authProvider = config.name;
+      a.addEventListener('click', (event) => {
+        event.preventDefault(); // Bonne pratique pour empêcher le lien href="#" de modifier l'URL
+        this.manageLogin(a.dataset.authProvider);
       });
 
-    $provider.show();
+      const signin=document.createTextNode(`Sign-in with ${config.displayname || config.name} account`);
+      a.appendChild(img);
+      a.appendChild(signin);
+      // liprovider.appendChild(img);
+      liprovider.appendChild(a);
 
+      const gpList = document.getElementById('connectGPList');
+      if (gpList) {
+        gpList.appendChild(liprovider);
+      } 
+    }
     return super.createProvider(config);
   }
 

@@ -45,6 +45,7 @@ export const disconnectClicked = function () {
  */
 export const logoffOpen = function () {
   const logOffTitle = languages.getTranslate('log-off-title');
+  const logOffWarningQuestion = languages.getTranslate('log-off-warning-question');
   const logOffCancelBtn = languages.getTranslate('log-off-cancel-btn');
   const logOffBtn = languages.getTranslate('log-off-logOff-btn');
   const disconnectBtn = languages.getTranslate('log-off-disconnect-btn');
@@ -80,11 +81,10 @@ export const logoffOpen = function () {
     };
   }
 
-  bootbox.dialog({
+  const dialog = bootbox.dialog({
     title: logOffTitle || 'Logoff',
     message: templateLogOff.innerHTML,
     className: 'window-dialog-small',
-    closeButton: false, // Removes the top-right 'X' close button
     onEscape: true,
     backdrop: true,
     buttons,
@@ -244,7 +244,7 @@ const toggleControlbar = (e) => {
  * @param {boolean} show - Whether to show or hide the hints.
  * @param {boolean} [animate=true] - Whether to animate the transition.
  */
-export const showControlbarHints = (show, animate=true) => {
+const showControlbarHints = (show, animate=true) => {
   for (const hint of hints) {
     if (hint.id === `abcdesktop_${currentSnapping}_control_bar_hint`) {
       continue;

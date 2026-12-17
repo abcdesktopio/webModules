@@ -41,7 +41,10 @@ export const applyLanguage = () => {
         }
         else {
           if (elt.innerText !== translation) {
+            // innerText removes every child, so keep the images (e.g. provider logos)
+            const images = [...elt.children].filter((child) => child.tagName === 'IMG');
             elt.innerText = translation;
+            elt.prepend(...images);
           }
         }
       }
