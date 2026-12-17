@@ -132,7 +132,7 @@ export const connect = () => {
 
 export const process_event = ( msg ) => {
 
-  console.debug(`broadcastSystem:msgevent: ${msg.method}`);
+  // console.debug(`broadcastSystem:msgevent: ${msg.method}`);
 
   if (msg.method === 'snapshot') {
 	  notificationSystem.displayNotification( msg.method, msg.data, 'info');
