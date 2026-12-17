@@ -92,7 +92,6 @@ export const logoffOpen = function () {
   });
 
   languages.applyLanguage();
-  dialog.find('#log-off-warning-question').text(logOffWarningQuestion || 'Are you sure you want to logoff ?');
 };
 
 export const init = function () {
