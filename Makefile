@@ -62,11 +62,11 @@ checkTranspile:
 	fi
 
 install:
-	npm install --package-lock-only 
-	# npm audit fix --force
-	cd transpile && npm install
+	npm install && npm update && npm audit fix
+	cd transpile && npm install 
+	find . -name "jsmpeg-player.esm.js"
 	cp "node_modules/@cycjimmy/jsmpeg-player/dist/jsmpeg-player.esm.js" ./js
-	cd js/noVNC && npm install
+	cd js/noVNC && npm install 
 
 svg:
 	cd ./transpile && node index.js --svg
