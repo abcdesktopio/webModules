@@ -280,12 +280,12 @@ export class LoginButtonAuthManager extends AuthManager {
       img.style.width = '40px';
       img.style.height = '40px';
       img.style.marginRight = '12px';
+      img.style.cursor = 'pointer';
 
+      a.appendChild(img);
       a.appendChild(document.createTextNode(`Sign-in with ${config.displayname || config.name} account`));
-
-      li.appendChild(img)
       li.appendChild(a);
-
+		
       const gpList = document.getElementById('connectGPList');
       const openidList =document.getElementById('connectOpenidList');
 
